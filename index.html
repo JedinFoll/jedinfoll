@@ -240,19 +240,61 @@
       color: #000;
     }
 
-    /* Images des règles */
-    .rules-page {
-      margin: 1.5rem 0;
+    /* Règles déroulantes pour téléphone */
+    .rules-block {
+      margin: 1rem 0;
+      border: 1px solid #444;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
-    .rules-image {
+    .rules-block summary {
+      cursor: pointer;
+      padding: 1rem;
+      color: var(--mint);
+      font-weight: bold;
+      background: #242424;
+    }
+
+    .rules-content {
+      padding: .5rem 1rem 1rem;
+      line-height: 1.55;
+    }
+
+    .rules-content h3,
+    .rules-content h4 {
+      color: var(--mint);
+    }
+
+    .rules-content li {
+      margin: .45rem 0;
+    }
+
+    .hint {
+      padding: .8rem 1rem;
+      border-left: 4px solid var(--mint);
+      background: #242424;
+      line-height: 1.5;
+    }
+
+    .final {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    /* Feuilles utilisées par le bouton Imprimer */
+    .rules-print-pages {
+      display: none;
+    }
+
+    .rules-print-page img {
       display: block;
       width: 100%;
-      height: auto;
-      border-radius: 10px;
+      height: 100%;
+      object-fit: contain;
     }
 
-    /* Liens et mentions */
+    /* Pied de page et mentions */
     .social-links a {
       color: var(--mint);
       text-decoration: none;
@@ -277,7 +319,7 @@
       padding-left: 1.2rem;
     }
 
-    /* Affichage téléphone */
+    /* Téléphone */
     @media (max-width: 600px) {
       h1 {
         font-size: 2.3rem;
@@ -317,27 +359,69 @@
       }
     }
 
+    /* Impression : seules les deux feuilles de règles sont imprimées */
     @media print {
-      body {
-        background: #fff;
-        color: #000;
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
       }
 
-      header,
-      footer,
-      .card:not(#rules) {
-        display: none !important;
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body * {
+        visibility: hidden !important;
+      }
+
+      #rules .rules-print-pages,
+      #rules .rules-print-pages * {
+        visibility: visible !important;
       }
 
       #rules {
+        position: static;
+        margin: 0;
+        padding: 0;
+        width: 100%;
         box-shadow: none;
         border: none;
         background: #fff;
         color: #000;
       }
 
-      #rules h2 {
-        color: #000;
+      #rules > :not(.rules-print-pages) {
+        display: none !important;
+      }
+
+      #rules .rules-print-pages {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+
+      .rules-print-page {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 281mm;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .rules-print-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .rules-print-page img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
     }
   </style>
@@ -484,7 +568,7 @@
         </a>
       </div>
 
-      <!-- Informations de commande -->
+      <!-- Informations importantes -->
       <div style="
         margin:2rem auto 0;
         max-width:700px;
@@ -495,45 +579,296 @@
 
         <p style="margin:.4rem 0;">
           📦 <strong>IMPORTANT :</strong>
-          laissez votre adresse et votre téléphone<br>
+          laissez votre adresse + téléphone<br>
           pour la livraison.
         </p>
 
         <p style="margin:1rem 0 0;">
           📞 <strong>IMPORTANT pour le retrait en Guadeloupe et à Saint-Malo :</strong><br>
           votre numéro de téléphone WhatsApp au
-          <strong>07 59 71 74 83</strong> est indispensable.
+          <strong>07 59 71 74 83</strong><br>
+          est indispensable.
         </p>
       </div>
     </div>
 
     <!-- Règles du jeu -->
     <div class="card" id="rules">
-      <h2>📱 Règles du jeu</h2>
+
+      <!-- Bouton d'impression des deux feuilles -->
+      <h2 style="margin-top:0;">🖨️ Règles du jeu à imprimer</h2>
+
       <p style="color:#fff; margin:.5rem 0 1rem;">
-        Cliquez sur une page pour l’ouvrir en grand.
+        Le bouton ouvre la fenêtre d’impression. Vous pourrez imprimer les deux pages
+        ou choisir « Enregistrer au format PDF ».
       </p>
 
-      <div class="rules-page">
-        <h3>Page 1</h3>
-        <a href="./regles.definitives.png" target="_blank" rel="noopener">
+      <p style="margin:0 0 2rem;">
+        <button
+          class="btn"
+          type="button"
+          onclick="window.print()"
+          style="border:0; cursor:pointer;">
+          🖨️ Imprimer les deux pages des règles
+        </button>
+      </p>
+
+      <!-- Règles déroulantes pour lire sur téléphone -->
+      <h2 style="margin:0 0 .5rem;">
+        📱 Règles du jeu à lire sur téléphone
+      </h2>
+
+      <p style="color:#fff; margin:.5rem 0 1.3rem;">
+        Ouvrez les rubriques pour consulter les règles.
+      </p>
+
+      <!-- Objectif -->
+      <details class="rules-block">
+        <summary>🎯 Objectif du jeu</summary>
+
+        <div class="rules-content">
+          <p>
+            Le but du jeu est d’atteindre exactement l’objectif de points défini
+            par le mode choisi en construisant des lignes de calcul avec ses cartes.
+          </p>
+
+          <ul>
+            <li><strong>Mode 1 :</strong> atteindre exactement 20 points avec les chiffres 0 à 5 et les signes + et − en une seule ligne.</li>
+            <li><strong>Mode 2 :</strong> atteindre exactement 30 points avec les chiffres 0 à 9 et les signes + et − en une seule ligne.</li>
+            <li><strong>Mode 3 :</strong> atteindre exactement 100 points avec les chiffres 0 à 5 et tous les signes en deux lignes.</li>
+            <li><strong>Mode 4 :</strong> atteindre exactement 100 points avec les chiffres 0 à 9 et tous les signes en deux lignes.</li>
+            <li><strong>Mode libre :</strong> avant la partie, les joueurs choisissent ensemble un objectif commun, les chiffres et les signes autorisés ainsi que le nombre de cartes « Jediñ Foll » utilisées. Tous appliquent les mêmes règles.</li>
+            <li><strong>Mode solo :</strong> voir la rubrique « Mode solo ».</li>
+          </ul>
+
+          <p class="hint">
+            <strong>Conseil :</strong> pour plus de fun, limitez-vous à une minute
+            maximum de temps de réponse par tour.
+          </p>
+        </div>
+      </details>
+
+      <!-- Mise en place -->
+      <details class="rules-block">
+        <summary>⚙️ Mise en place du jeu</summary>
+
+        <div class="rules-content">
+          <ul>
+            <li>Chaque joueur commence avec <strong>7 cartes en main</strong>.</li>
+            <li>Le joueur qui a le plus de points avec ses cartes jaunes commence la partie.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Déroulement -->
+      <details class="rules-block">
+        <summary>🧠 Déroulement de la partie</summary>
+
+        <div class="rules-content">
+          <p>À chaque tour, le joueur doit jouer <strong>2 cartes</strong> de sa main :</p>
+
+          <ul>
+            <li>soit dans son propre jeu ;</li>
+            <li>soit dans le jeu d’un adversaire ;</li>
+            <li>soit dans la défausse.</li>
+          </ul>
+
+          <p>
+            Après avoir joué ses deux cartes, le joueur pioche 2 nouvelles cartes,
+            dans la pioche ou dans la défausse, pour revenir à 7 cartes en main.
+          </p>
+
+          <p>
+            Une fois par tour, le joueur peut défausser une carte de sa ligne de calcul
+            sans que cela compte comme une action. Cela lui permet de réajuster son jeu
+            sans pénalité.
+          </p>
+
+          <p>
+            Le joueur peut choisir de retirer une ligne entière de son propre jeu
+            et de la placer dans la défausse. Cela lui permet de réorganiser son jeu,
+            mais il passe son tour.
+          </p>
+        </div>
+      </details>
+
+      <!-- Modes 3 et 4 -->
+      <details class="rules-block">
+        <summary>➗ Précisions sur les modes 3 et 4</summary>
+
+        <div class="rules-content">
+          <p>Les joueurs doivent construire deux lignes de calcul distinctes :</p>
+
+          <ul>
+            <li>une ligne pour les signes × et ÷ ;</li>
+            <li>une ligne pour les signes + et −.</li>
+          </ul>
+
+          <p>
+            Les résultats des deux lignes s’additionnent, sauf si le résultat de la
+            ligne + et − est négatif. Dans ce cas, cette ligne se soustrait du total
+            de la ligne × et ÷.
+          </p>
+
+          <p>
+            Si une division donne un résultat décimal, on prend l’entier supérieur.
+            Par exemple, 3,2 devient 4.
+          </p>
+
+          <p>Les calculs de chaque ligne s’effectuent de gauche à droite.</p>
+        </div>
+      </details>
+
+      <!-- Victoire -->
+      <details class="rules-block">
+        <summary>🏁 Conditions de victoire</summary>
+
+        <div class="rules-content">
+          <p>
+            Le premier joueur à atteindre exactement l’objectif de points de son mode
+            de jeu gagne la partie.
+          </p>
+
+          <p>
+            Avant d’annoncer sa victoire, le joueur doit vérifier son total. Si une
+            erreur est détectée, chaque autre joueur choisit une carte de la ligne
+            de calcul du joueur concerné et la place dans la défausse.
+          </p>
+
+          <p>
+            Un joueur ne peut pas se déclarer vainqueur si des cartes isolées,
+            qui ne sont pas intégrées dans un calcul valide, restent dans son jeu.
+          </p>
+        </div>
+      </details>
+
+      <!-- Pioche et défausse -->
+      <details class="rules-block">
+        <summary>🃏 Règles de la pioche et de la défausse</summary>
+
+        <div class="rules-content">
+          <p>
+            <strong>Défausse visible :</strong> la défausse est toujours visible.
+            Les joueurs peuvent piocher dans la pioche ou dans la défausse.
+          </p>
+
+          <p>
+            <strong>Reconstitution de la pioche :</strong> lorsque la pioche est
+            épuisée, retournez la défausse pour former une nouvelle pioche.
+            La partie continue jusqu’à ce qu’un joueur atteigne l’objectif.
+          </p>
+
+          <p>
+            Toutes les cartes remplacées ou retirées vont dans la défausse.
+            Lorsqu’une ligne entière est retirée, le joueur peut choisir l’ordre
+            des cartes dans la défausse.
+          </p>
+        </div>
+      </details>
+
+      <!-- Types de cartes -->
+      <details class="rules-block">
+        <summary>🧾 Résumé des cartes du jeu</summary>
+
+        <div class="rules-content">
+          <h3>Cartes jaunes (80)</h3>
+          <p>
+            Elles représentent les chiffres de 0 à 9. Elles peuvent être utilisées
+            uniquement dans son propre jeu ou pour remplacer une carte jaune déjà
+            présente dans sa propre ligne. On remplace les signes par des signes
+            et les chiffres par des chiffres.
+          </p>
+
+          <h3>Cartes « Jediñ Foll » (2)</h3>
+          <p>
+            Elles permettent de forcer un adversaire à retirer une ligne entière
+            de calcul de son jeu. Elles perturbent le jeu des adversaires et
+            ralentissent leur progression.
+          </p>
+
+          <h3>Cartes roses (14)</h3>
+          <p>
+            Chaque carte rose est unique et peut remplacer une carte jaune ou rose,
+            dans le jeu d’un adversaire ou dans son propre jeu. Une fois posée,
+            l’emplacement rose reste ainsi jusqu’à la fin de la partie ou jusqu’au
+            retrait de la ligne entière.
+          </p>
+
+          <p>
+            Les cartes roses permettent de perturber les plans des autres joueurs
+            et de contrôler son propre jeu. Utilisez-les de manière stratégique.
+          </p>
+
+          <p>
+            <strong>Attention :</strong> lors d’un changement de signe, les deux
+            lignes de calcul ne doivent pas utiliser la même catégorie de signes.
+            Deux signes incompatibles ne peuvent pas se trouver sur la même ligne.
+          </p>
+
+          <h3>Cartes « Choix Multiples » (6)</h3>
+          <p>
+            Elles permettent de choisir un chiffre ou un signe parmi plusieurs
+            options disponibles et offrent davantage de flexibilité pendant la partie.
+          </p>
+        </div>
+      </details>
+
+      <!-- Mode solo -->
+      <details class="rules-block">
+        <summary>🎲 Mode solo</summary>
+
+        <div class="rules-content">
+          <p>
+            Vous pouvez jouer seul à Jediñ Foll ! Le défi consiste à atteindre
+            exactement l’objectif du mode choisi avant que la pioche ne soit épuisée.
+          </p>
+
+          <p>
+            Mélangez au hasard 30 cartes du jeu complet et placez-les face cachée
+            pour former la pioche. Commencez avec 7 cartes en main.
+          </p>
+
+          <p><strong>À chaque tour :</strong></p>
+          <ul>
+            <li>jouez 2 cartes de votre main ;</li>
+            <li>piochez 2 nouvelles cartes pour revenir à 7 cartes en main ;</li>
+            <li>retournez immédiatement la carte suivante de la pioche.</li>
+          </ul>
+
+          <p>
+            Si la carte retournée est rose ou « Jediñ Foll », appliquez son effet
+            immédiatement. Si c’est une carte jaune, placez-la directement dans
+            la défausse et continuez à jouer normalement.
+          </p>
+
+          <p>
+            En mode solo, la défausse reste face cachée : il est impossible de
+            reprendre des cartes. Vous devez atteindre exactement l’objectif avant
+            que la pioche soit vide. Si la pioche est épuisée avant que vous
+            atteigniez l’objectif, vous perdez.
+          </p>
+
+          <p class="final">
+            <strong>Amusez-vous bien et bonne chance pour vos parties de Jediñ Foll !</strong>
+          </p>
+        </div>
+      </details>
+
+      <!-- Ces images sont utilisées par le bouton d'impression -->
+      <div class="rules-print-pages" aria-hidden="true">
+        <div class="rules-print-page">
           <img
             src="./regles.definitives.png"
-            alt="Règles du jeu Jediñ Foll — page 1"
-            class="rules-image"
+            alt="Règles du jeu Jediñ Foll, page 1"
           >
-        </a>
-      </div>
+        </div>
 
-      <div class="rules-page">
-        <h3>Page 2</h3>
-        <a href="./regledef2.png" target="_blank" rel="noopener">
+        <div class="rules-print-page">
           <img
             src="./regledef2.png"
-            alt="Règles du jeu Jediñ Foll — page 2"
-            class="rules-image"
+            alt="Règles du jeu Jediñ Foll, page 2"
           >
-        </a>
+        </div>
       </div>
     </div>
 
@@ -561,8 +896,7 @@
 
       <p>
         <strong>Éditeur :</strong> Inari —
-        Email :
-        <a href="mailto:jedinfoll@gmail.com">jedinfoll@gmail.com</a>
+        Email : <a href="mailto:jedinfoll@gmail.com">jedinfoll@gmail.com</a>
       </p>
 
       <p>
@@ -658,7 +992,7 @@
     });
   </script>
 
-  <!-- Compteur de visites de secours -->
+  <!-- Compteur JS de secours -->
   <script>
     (function() {
       const txt = document.getElementById("hitFallback");
