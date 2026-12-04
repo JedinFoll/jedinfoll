@@ -240,7 +240,7 @@
       color: #000;
     }
 
-    /* Règles en images */
+    /* Images des règles */
     .rules-page {
       margin: 1.5rem 0;
     }
@@ -252,7 +252,7 @@
       border-radius: 10px;
     }
 
-    /* Mentions et liens */
+    /* Liens et mentions */
     .social-links a {
       color: var(--mint);
       text-decoration: none;
@@ -277,7 +277,7 @@
       padding-left: 1.2rem;
     }
 
-    /* Téléphone */
+    /* Affichage téléphone */
     @media (max-width: 600px) {
       h1 {
         font-size: 2.3rem;
@@ -371,7 +371,6 @@
       >
 
       <div class="presentation-infos">
-
         <div class="presentation-info">
           <div class="presentation-icon">👥</div>
           <strong>1 à 4 joueurs</strong>
@@ -395,7 +394,6 @@
           <span>Le jeu contient</span>
           <strong>102 cartes</strong>
         </div>
-
       </div>
     </div>
 
@@ -419,9 +417,8 @@
         À partir de 14,99 €
       </div>
 
-      <!-- Bouton livraison -->
+      <!-- Commande avec livraison -->
       <div class="dropdown-commande" style="display:block; width:100%;">
-
         <button
           class="btn"
           onclick="toggleMenu(event)"
@@ -436,7 +433,6 @@
           🌍 Commander avec livraison ▼
         </button>
 
-        <!-- Menu déroulant -->
         <div
           id="menuCommande"
           class="menu-commande"
@@ -472,7 +468,7 @@
         </div>
       </div>
 
-      <!-- Bouton retrait -->
+      <!-- Retrait -->
       <div style="margin-top:1rem;">
         <a
           href="https://www.paypal.com/ncp/payment/B3JBUBJQBNQWJ"
@@ -488,7 +484,7 @@
         </a>
       </div>
 
-      <!-- Informations importantes -->
+      <!-- Informations de commande -->
       <div style="
         margin:2rem auto 0;
         max-width:700px;
@@ -499,7 +495,7 @@
 
         <p style="margin:.4rem 0;">
           📦 <strong>IMPORTANT :</strong>
-          laissez votre adresse + téléphone<br>
+          laissez votre adresse et votre téléphone<br>
           pour la livraison.
         </p>
 
@@ -644,7 +640,7 @@
     <p>© 2025 Jediñ Foll — Tous droits réservés.</p>
   </footer>
 
-  <!-- Menu commande -->
+  <!-- Menu de commande -->
   <script>
     function toggleMenu(e) {
       e.stopPropagation();
@@ -662,7 +658,7 @@
     });
   </script>
 
-  <!-- Compteur JS de secours -->
+  <!-- Compteur de visites de secours -->
   <script>
     (function() {
       const txt = document.getElementById("hitFallback");
